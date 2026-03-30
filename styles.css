@@ -1,3 +1,23 @@
+:root {
+    --bg-primary: #f0f0f0;
+    --bg-secondary: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #888888;
+    --border-color: #ddd;
+    --button-bg: #4CAF50;
+    --delete-btn-bg: #f44336;
+}
+
+body.dark-mode {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --border-color: #444;
+    --button-bg: #45a049;
+    --delete-btn-bg: #da190b;
+}
+
 body {
     font-family: Arial, sans-serif;
     display: flex;
@@ -5,32 +25,42 @@ body {
     align-items: center;
     height: 100vh;
     margin: 0;
-    background-color: #f0f0f0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
-    background: white;
+    background: var(--bg-secondary);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     width: 300px;
 }
 
-h1 {
-    text-align: center;
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
 }
 
 input {
     width: 70%;
     padding: 8px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 button {
     padding: 8px 12px;
-    background: #4CAF50;
+    background: var(--button-bg);
     color: white;
     border: none;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 ul {
@@ -43,18 +73,39 @@ li {
     justify-content: space-between;
     align-items: center;
     padding: 8px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
 }
 
 .completed span {
     text-decoration: line-through;
-    color: #888;
+    color: var(--text-secondary);
 }
 
 .delete-btn {
-    background: #f44336;
+    background: var(--delete-btn-bg);
     color: white;
     border: none;
     cursor: pointer;
     padding: 4px 8px;
+    transition: background-color 0.2s;
+}
+
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }

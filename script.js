@@ -1,3 +1,27 @@
+// Initialize theme on page load
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.body.classList.add('dark-mode');
+        updateThemeButton();
+    }
+}
+
+function updateThemeButton() {
+    const button = document.getElementById('theme-toggle');
+    button.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    updateThemeButton();
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+initTheme();
+
 document.getElementById('add-btn').addEventListener('click', addTodo);
 
 document.getElementById('todo-input').addEventListener('keypress', (e) => {
